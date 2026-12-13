@@ -1023,6 +1023,22 @@ h3.bl-heading{font-size:1rem;color:var(--gold);}
     return h;
   }
 
+  // Narrated video (built offline into /videos/<lessonId>.mp4). Shown only if the file exists.
+  async function injectLessonVideo(body) {
+    const id = lesson && lesson._id; if (!id) return;
+    const url = API_BASE + '/videos/' + id + '.mp4';
+    try {
+      const r = await fetch(url, { method: 'HEAD' });
+      if (!r.ok || document.getElementById('lessonVideoBox')) return;
+      const box = document.createElement('div');
+      box.id = 'lessonVideoBox';
+      box.style.cssText = 'margin:0 0 24px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 4px 18px rgba(0,0,0,.25)';
+      box.innerHTML = '<video controls preload="metadata" playsinline style="width:100%;display:block;aspect-ratio:16/9" src="' + url + '"></video>' +
+        '<div style="padding:8px 14px;font-size:13px;opacity:.75;background:#0b1020;color:#cbd5e1">Video lesson &middot; narrated walkthrough</div>';
+      body.insertBefore(box, body.firstChild);
+    } catch (e) { /* no video: ignore */ }
+  }
+
   function renderContent() {
     const kn = currentLang === 'kn';
     const body = document.getElementById('contentBody');
@@ -1050,6 +1066,7 @@ h3.bl-heading{font-size:1rem;color:var(--gold);}
         body.innerHTML = '<div class="content-body ' + (kn?'kn':'') + '">' + html + '</div>';
       }
     }
+    injectLessonVideo(body);
     applyFontSize();
     updateProgress();
     setTimeout(restoreQuizAnswers, 0);

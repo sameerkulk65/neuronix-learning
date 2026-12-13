@@ -32,6 +32,10 @@ const path = require('path');
 const frontendPath = path.join(__dirname, '../pneuronics-frontend');
 app.use(express.static(frontendPath));
 
+// ── Narrated lesson videos (pneuronics-backend/videos/<lessonId>.mp4, built by video-gen/) ──
+// express.static answers Range requests, so the <video> player can seek.
+app.use('/videos', express.static(path.join(__dirname, 'videos'), { maxAge: '7d', fallthrough: true, index: false }));
+
 // ── Routes ───────────────────────────────────────────────────────
 app.use('/api/auth',         require('./routes/auth'));
 app.use('/api/otp',         require('./routes/otp'));

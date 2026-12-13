@@ -8,3 +8,8 @@ pneuronics-backend/test_model.onnx.data
 .claude/
 __pycache__/
 *.pyc
+
+videos/
+pneuronics-backend/videos/
+pneuronics-backend/video-gen/work/
+pneuronics-backend/video-gen/node_modules/
