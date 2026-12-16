@@ -63,7 +63,7 @@ async function buildLesson(_unused, id) {
   T.push(Date.now());
 
   // 2) one screenshot per step
-  const browser = await puppeteer.launch({ executablePath: EDGE, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+  let browser; for (let a = 0; ; a++) { try { browser = await puppeteer.launch({ executablePath: EDGE, headless: true, timeout: 90000, args: ['--no-sandbox', '--disable-gpu'] }); break; } catch (e) { if (a >= 3) throw e; await new Promise(r => setTimeout(r, 3000)); } }
   const page = await browser.newPage(); await page.setViewport({ width: 1280, height: 720 });
   for (let k = 0; k < steps.length; k++) {
     const st = steps[k];
